@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kamizukichan – Art &amp; Commissions</title>
+<script>
+  (function () {
+    var t;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <style>
   :root {
     --pink: #c6548a; --mauve: #b1809d; --navy: #5e668e; --ice: #bfcddb;
@@ -82,6 +90,30 @@
   .cta strong { display: block; font-size: 1.3rem; }
   nav a[aria-current="page"] { background: var(--blush); }
   dialog { margin: auto; max-width: 520px; width: 90%; padding: 32px; border: 0; border-radius: 16px; color: var(--text); text-align: center; }
+
+  /* Dark/Light-Schalter */
+  #theme { display: flex; padding: 6px; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; transition: transform .2s, background-color .2s; }
+  #theme:hover { transform: translateY(-3px); background: var(--blush); }
+  #theme svg { width: 24px; height: 24px; }
+  #theme .sun, :root[data-theme="dark"] #theme .moon { display: none; }
+  :root[data-theme="dark"] #theme .sun { display: block; }
+
+  /* Darkmode: dunkles Pink */
+  :root[data-theme="dark"] { color-scheme: dark; --text: #f7dce9; --blush: #6b2a4b; --blush-light: #3d182c; --rose: #8e3563; --mauve: #a8437a; }
+  :root[data-theme="dark"] body { background: linear-gradient(160deg, #1c0a14, #32101f 50%, #4a1833) fixed; }
+  :root[data-theme="dark"] header { background: rgb(74 24 51 / .8); }
+  :root[data-theme="dark"] footer { background: rgb(74 24 51 / .7); }
+  :root[data-theme="dark"] .inner { background: rgb(110 38 76 / .28); border-color: rgb(232 130 180 / .22); box-shadow: 0 8px 32px rgb(0 0 0 / .35); }
+  :root[data-theme="dark"] :is(.filters button, .art) { background: #4c1d37; }
+  :root[data-theme="dark"] .filters button:hover { background: var(--mauve); }
+  :root[data-theme="dark"] .filters button[aria-pressed="true"] { background: var(--rose); }
+  :root[data-theme="dark"] .cta a { background: rgb(198 84 138 / .25); border-color: rgb(232 130 180 / .3); }
+  :root[data-theme="dark"] .cta a:hover { background: rgb(198 84 138 / .4); }
+  :root[data-theme="dark"] .socials a { background: rgb(232 130 180 / .16); }
+  :root[data-theme="dark"] .socials :is(a:hover, a:focus-visible) { background: var(--rose); }
+  :root[data-theme="dark"] .socials span { color: #2a0f1e; }
+  :root[data-theme="dark"] .socials svg path[fill="#fff"] { fill: #2a0f1e; }
+  :root[data-theme="dark"] dialog { background: #32101f; }
 </style>
 </head>
 <body>
@@ -111,6 +143,10 @@
       </details>
       <span id="flag"></span>
     </div>
+    <button type="button" id="theme" aria-label="Dark mode" title="Dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M5 19l1.700-1.700M17.300 6.700L19 5"/></svg>
+    </button>
   </nav>
 </header>
 
@@ -253,6 +289,15 @@
   // Abschnitte beim Scrollen ein- und ausblenden (ohne Bewegung)
   const fader = new IntersectionObserver(entries => entries.forEach(e =>
     e.target.classList.toggle("faded", !e.isIntersecting)), { rootMargin: "-80px 0px -60px 0px" });
+
+  const themeButton = document.getElementById("theme");
+  const root = document.documentElement;
+  themeButton.setAttribute("aria-pressed", root.dataset.theme === "dark");
+  themeButton.onclick = () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    themeButton.setAttribute("aria-pressed", root.dataset.theme === "dark");
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  };
 
   let saved;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
