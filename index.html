@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kamizukichan – Art &amp; Commissions</title>
+<style>
+  :root {
+    --pink: #c6548a; --mauve: #b1809d; --navy: #5e668e; --ice: #bfcddb;
+    --periwinkle: #b2bddd; --rose: #cb9fbd; --greige: #c8bdbf; --mist: #d2d2d8;
+    --text: #3d2433; --blush: #f3e3ec; --blush-light: #fbf4f8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--blush-light); color: var(--text); line-height: 1.6; }
+
+  header { position: sticky; top: 0; z-index: 10; background: var(--rose); display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; }
+  .logo { display: flex; align-items: center; color: var(--text); font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+  .logo img { height: 48px; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  nav a { color: var(--text); text-decoration: none; padding: 6px 12px; border-radius: 20px; }
+
+  /* Alle Buttons: 3px nach oben beim Hover */
+  .btn, nav a, .lang button, .filters button { display: inline-block; transition: transform .2s, background-color .2s, color .2s; }
+  .btn:hover, nav a:hover, .lang button:hover, .filters button:hover { transform: translateY(-3px); }
+
+  /* Header-Elemente: andere Farbe beim Hover */
+  nav a:hover, .logo:hover, .lang button:hover { color: var(--text); background: var(--blush); border-radius: 20px; }
+
+  .lang { display: flex; align-items: center; gap: 8px; margin-left: 8px; }
+  .lang details { position: relative; }
+  .lang summary { display: flex; padding: 6px; border-radius: 50%; cursor: pointer; list-style: none; transition: transform .2s, background-color .2s; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary:hover { transform: translateY(-3px); background: var(--blush); }
+  .globe { width: 24px; height: 24px; }
+  .menu { position: absolute; right: -30px; top: calc(100% + 8px); background: var(--blush-light); border-radius: 12px;
+    padding: 6px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 4px 12px #0003; }
+  .lang button { display: flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--text);
+    font: inherit; padding: 6px 14px; cursor: pointer; white-space: nowrap; }
+  .lang button[aria-pressed="true"] { font-weight: 700; }
+  .lang button svg, #flag svg { width: 24px; height: 15px; border-radius: 2px; }
+  #flag { display: flex; }
+
+  section { padding: 64px 20px; scroll-margin-top: 80px; text-align: center; }
+  section:nth-of-type(odd) { background: var(--blush); }
+  .inner { max-width: 960px; margin: 0 auto; }
+  h2 { font-size: 2rem; margin-bottom: 16px; }
+  .btn { margin: 16px 6px 0; padding: 10px 22px; border-radius: 24px; background: var(--rose); color: var(--text); text-decoration: none; }
+  .btn:hover { background: var(--mauve); }
+
+  .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+  .filters button { border: 0; padding: 8px 16px; border-radius: 20px; background: #e4c8da; color: var(--text); font: inherit; cursor: pointer; }
+  .filters button:hover { background: var(--mauve); }
+  .filters button[aria-pressed="true"] { background: var(--rose); box-shadow: inset 0 0 0 2px var(--text); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .art { aspect-ratio: 3 / 4; border-radius: 16px; background: #e4c8da; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-weight: 600; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: cover; }
+  .art[hidden] { display: none; }
+
+  footer { background: var(--rose); color: var(--text); text-align: center; padding: 32px 20px; }
+  footer a { color: var(--text); }
+  .socials { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+  .socials .btn { background: var(--blush); }
+  .socials .btn:hover { background: #fff; }
+  dialog { margin: auto; max-width: 520px; width: 90%; padding: 32px; border: 0; border-radius: 16px; color: var(--text); text-align: center; }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <!-- Logo: Datei "logo.png" neben die index.html legen. Bis dahin erscheint der Name. -->
+  <a class="logo" href="#top"><img src="logo.png" alt="kamizukichan" onerror="this.replaceWith(this.alt)"></a>
+  <nav>
+    <a href="#about" data-i18n="about">About</a>
+    <a href="#portfolio" data-i18n="portfolio">Portfolio</a>
+    <a href="#commission" data-i18n="commission">Commission</a>
+    <a href="#membership" data-i18n="membership">Membership</a>
+    <a href="#contact" data-i18n="contact">Contact</a>
+    <div class="lang">
+      <details id="langMenu">
+        <summary aria-label="Language / Sprache"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M12 2v20M2 12h20M4.5 5.5q7.500 5 15 0M4.500 18.500q7.500-5 15 0"/></svg></summary>
+        <div class="menu">
+          <button type="button" data-lang="en">
+        <svg viewBox="0 0 60 36" aria-hidden="true"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="7" d="M0 0l60 36M60 0L0 36"/><path stroke="#C8102E" stroke-width="3" d="M0 0l60 36M60 0L0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#C8102E" stroke-width="7" d="M30 0v36M0 18h60"/></svg>
+        English
+      </button>
+          <button type="button" data-lang="de">
+        <svg viewBox="0 0 60 36" aria-hidden="true"><path d="M0 0h60v12H0z"/><path fill="#D00" d="M0 12h60v12H0z"/><path fill="#FFCE00" d="M0 24h60v12H0z"/></svg>
+        Deutsch
+      </button>
+        </div>
+      </details>
+      <span id="flag"></span>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="about"><div class="inner">
+    <h2 data-i18n="about">About</h2>
+    <p data-i18n="aboutText"></p>
+  </div></section>
+
+  <section id="portfolio"><div class="inner">
+    <h2 data-i18n="portfolio">Portfolio</h2>
+    <div class="filters">
+      <button type="button" data-filter="all" data-i18n="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="chibi" aria-pressed="false">Chibi</button>
+      <button type="button" data-filter="bustup" aria-pressed="false">Bust-up</button>
+      <button type="button" data-filter="halfbody" aria-pressed="false">Halfbody</button>
+      <button type="button" data-filter="kneeup" aria-pressed="false">Knee-up</button>
+      <button type="button" data-filter="fullbody" aria-pressed="false">Fullbody</button>
+      <button type="button" data-filter="design" aria-pressed="false">Character Design</button>
+      <button type="button" data-filter="manga" aria-pressed="false">Manga</button>
+    </div>
+    <!-- Bilder einfügen: den <span> in einer Kachel durch z. B.
+         <img src="bilder/chibi1.png" alt="Chibi"> ersetzen.
+         Weitere Bilder: Kachel kopieren, data-cat passend setzen. -->
+    <div class="gallery">
+      <div class="art" data-cat="chibi">Chibi<span data-i18n="soon"></span></div>
+      <div class="art" data-cat="bustup">Bust-up<span data-i18n="soon"></span></div>
+      <div class="art" data-cat="halfbody">Halfbody<span data-i18n="soon"></span></div>
+      <div class="art" data-cat="kneeup">Knee-up<span data-i18n="soon"></span></div>
+      <div class="art" data-cat="fullbody">Fullbody<span data-i18n="soon"></span></div>
+      <div class="art" data-cat="design">Character Design<span data-i18n="soon"></span></div>
+      <div class="art" data-cat="manga">Manga<span data-i18n="soon"></span></div>
+    </div>
+  </div></section>
+
+  <section id="commission"><div class="inner">
+    <h2 data-i18n="commission">Commission</h2>
+    <p data-i18n="commissionText"></p>
+    <a class="btn" href="https://vgen.co/kamizukichan" target="_blank" rel="noopener">VGen</a>
+    <a class="btn" href="https://www.fiverr.com/kamizukichan" target="_blank" rel="noopener">Fiverr</a>
+  </div></section>
+
+  <section id="membership"><div class="inner">
+    <h2 data-i18n="membership">Membership</h2>
+    <p data-i18n="membershipText"></p>
+    <a class="btn" href="https://www.patreon.com/cw/kamizukichan" target="_blank" rel="noopener">Patreon</a>
+    <a class="btn" href="https://ko-fi.com/kamizukichannew" target="_blank" rel="noopener" data-i18n="tip">Tip on Ko-fi</a>
+  </div></section>
+
+  <section id="contact"><div class="inner">
+    <h2 data-i18n="contact">Contact</h2>
+    <p data-i18n="contactText"></p>
+    <a class="btn" href="https://www.instagram.com/kamizukichan/" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn" href="https://www.tiktok.com/@kamizukichan.art" target="_blank" rel="noopener">TikTok</a>
+  </div></section>
+</main>
+
+<footer>
+  <div class="socials">
+    <a class="btn" href="https://www.instagram.com/kamizukichan/" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn" href="https://www.tiktok.com/@kamizukichan.art" target="_blank" rel="noopener">TikTok</a>
+    <a class="btn" href="https://www.youtube.com/@kamizukichan" target="_blank" rel="noopener">YouTube</a>
+    <a class="btn" href="https://www.patreon.com/cw/kamizukichan" target="_blank" rel="noopener">Patreon</a>
+    <a class="btn" href="https://ko-fi.com/kamizukichannew" target="_blank" rel="noopener">Ko-fi</a>
+    <a class="btn" href="https://vgen.co/kamizukichan" target="_blank" rel="noopener">VGen</a>
+    <a class="btn" href="https://www.fiverr.com/kamizukichan" target="_blank" rel="noopener">Fiverr</a>
+  </div>
+  <p><a class="btn" href="#" id="termsLink" data-i18n="terms">Terms and Conditions</a></p>
+  <p>© <span id="year"></span> kamizukichan</p>
+</footer>
+
+<dialog id="terms">
+  <h2 data-i18n="terms">Terms and Conditions</h2>
+  <p data-i18n="termsText"></p>
+  <form method="dialog"><button class="btn" data-i18n="close" style="border:0;cursor:pointer;font:inherit">Close</button></form>
+</dialog>
+
+<script>
+  const texts = {
+    en: {
+      commission: "Commission", about: "About", contact: "Contact", membership: "Membership", portfolio: "Portfolio",
+      commissionText: "Commission info (prices, process, availability) coming soon.",
+      aboutText: "A few words about kamizukichan are coming soon.",
+      contactText: "Get in touch via social media.",
+      membershipText: "Membership info and perks coming soon.",
+      tip: "Tip on Ko-fi", all: "All", soon: "Coming soon",
+      terms: "Terms and Conditions", termsText: "Terms and conditions coming soon.", close: "Close"
+    },
+    de: {
+      commission: "Aufträge", about: "Über mich", contact: "Kontakt", membership: "Mitgliedschaft", portfolio: "Portfolio",
+      commissionText: "Infos zu Aufträgen (Preise, Ablauf, Verfügbarkeit) folgen bald.",
+      aboutText: "Ein paar Worte über kamizukichan folgen bald.",
+      contactText: "Melde dich über Social Media.",
+      membershipText: "Infos und Vorteile zur Mitgliedschaft folgen bald.",
+      tip: "Trinkgeld über Ko-fi", all: "Alle", soon: "Kommt bald",
+      terms: "AGB", termsText: "Die AGB folgen bald.", close: "Schließen"
+    }
+  };
+
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = texts[lang][el.dataset.i18n]);
+    document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    document.getElementById("flag").replaceChildren(document.querySelector(`[data-lang="${lang}"] svg`).cloneNode(true));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { setLang(b.dataset.lang); langMenu.open = false; });
+  const langMenu = document.getElementById("langMenu");
+  document.addEventListener("click", e => { if (!langMenu.contains(e.target)) langMenu.open = false; });
+
+  document.querySelectorAll("[data-filter]").forEach(button => button.onclick = () => {
+    const filter = button.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", b === button));
+    document.querySelectorAll(".art").forEach(a => a.hidden = filter !== "all" && a.dataset.cat !== filter);
+  });
+
+  document.getElementById("termsLink").onclick = e => { e.preventDefault(); document.getElementById("terms").showModal(); };
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  let saved;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  setLang(texts[saved] ? saved : (navigator.language.startsWith("de") ? "de" : "en"));
+</script>
+</body>
+</html>
