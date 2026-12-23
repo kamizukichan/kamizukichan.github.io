@@ -129,6 +129,12 @@
   .contacts { display: flex; flex-wrap: wrap; justify-content: center; }
   .contacts .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; font: inherit; cursor: pointer; }
   .contacts svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .contacts .icon { padding: 12px; border-radius: 50%; }
+  #email { position: relative; }
+  .copied { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 2px 12px; border-radius: 8px; background: var(--blush-light); color: var(--text); box-shadow: 0 4px 12px #0004; white-space: nowrap; }
+  .copied:empty { display: none; }
+  footer .made a { font-weight: 700; }
 </style>
 </head>
 <body>
@@ -222,12 +228,12 @@
     <h2 data-i18n="contact">Contact</h2>
     <p data-i18n="contactText"></p>
     <div class="contacts">
-      <a class="btn" href="https://www.instagram.com/kamizukichan/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>Instagram: kamizukichan</a>
-      <button type="button" class="btn" id="discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9 10.5h.01M15 10.5h.01"/></svg><span aria-live="polite">Discord: kamizukichan</span></button>
-      <a class="btn" href="https://vgen.co/kamizukichan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>VGen</a>
-      <a class="btn" href="https://ko-fi.com/kamizukichannew" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Ko-fi</a>
-      <a class="btn" href="https://de.fiverr.com/s/akg1KqA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg>Fiverr</a>
-      <a class="btn" href="mailto:kamizukichan.art@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>kamizukichan.art@gmail.com</a>
+      <a class="btn icon" href="https://www.instagram.com/kamizukichan/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a>
+      <a class="btn icon" href="https://discord.com/users/474181603015524362" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9 10.5h.01M15 10.5h.01"/></svg></a>
+      <a class="btn icon" href="https://vgen.co/kamizukichan" target="_blank" rel="noopener" aria-label="VGen" title="VGen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></a>
+      <a class="btn icon" href="https://ko-fi.com/kamizukichannew" target="_blank" rel="noopener" aria-label="Ko-fi" title="Ko-fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 3v2M12 3v2"/></svg></a>
+      <a class="btn icon" href="https://de.fiverr.com/s/akg1KqA" target="_blank" rel="noopener" aria-label="Fiverr" title="Fiverr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg></a>
+      <button type="button" class="btn" id="email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>kamizukichan.art@gmail.com<span class="copied" role="status"></span></button>
     </div>
   </div></section>
 </main>
@@ -242,7 +248,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path fill="#fff" d="M10 9l5 3-5 3z"/></svg><span aria-hidden="true">youtube</span></a>
   </div>
   <p><a class="btn" href="#" id="termsLink" data-i18n="terms">Terms and Conditions</a></p>
-  <p>© <span id="year"></span> kamizukichan</p>
+  <p class="made">© <span id="year">2026</span> kamizukichan | website made by <a href="https://zylais.github.io" target="_blank" rel="noopener">zylais</a></p>
 </footer>
 
 <dialog id="terms">
@@ -322,13 +328,15 @@
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
   };
 
-  document.getElementById("discord").onclick = async e => {
-    const label = e.currentTarget.querySelector("span");
-    try {
-      await navigator.clipboard.writeText("kamizukichan");
-      label.textContent = document.documentElement.lang === "de" ? "Name kopiert!" : "Name copied!";
-      setTimeout(() => label.textContent = "Discord: kamizukichan", 2000);
-    } catch (err) {}
+  let copiedTimer;
+  document.getElementById("email").onclick = async e => {
+    const tip = e.currentTarget.querySelector(".copied");
+    const mail = "kamizukichan.art@gmail.com";
+    try { await navigator.clipboard.writeText(mail); }
+    catch (err) { location.href = "mailto:" + mail; return; }
+    tip.textContent = "Copied!";
+    clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(() => tip.textContent = "", 1000);
   };
 
   let saved;
