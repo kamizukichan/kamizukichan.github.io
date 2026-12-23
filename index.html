@@ -114,6 +114,21 @@
   :root[data-theme="dark"] .socials span { color: #2a0f1e; }
   :root[data-theme="dark"] .socials svg path[fill="#fff"] { fill: #2a0f1e; }
   :root[data-theme="dark"] dialog { background: #32101f; }
+
+  header { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .logo { justify-self: start; }
+  nav { justify-content: center; }
+  .tools { justify-self: end; display: flex; align-items: center; gap: 8px; }
+  .lang { margin-left: 0; }
+  .menu { right: 0; }
+  @media (max-width: 900px) {
+    header { grid-template-columns: 1fr auto; }
+    nav { grid-column: 1 / -1; grid-row: 2; }
+  }
+  [data-i18n="aboutText"] { white-space: pre-line; }
+  .contacts { display: flex; flex-wrap: wrap; justify-content: center; }
+  .contacts .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; font: inherit; cursor: pointer; }
+  .contacts svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
 <body>
@@ -127,6 +142,8 @@
     <a href="#commission" data-i18n="commission">Commission</a>
     <a href="#membership" data-i18n="membership">Membership</a>
     <a href="#contact" data-i18n="contact">Contact</a>
+  </nav>
+  <div class="tools">
     <div class="lang">
       <details id="langMenu">
         <summary aria-label="Language / Sprache"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M12 2v20M2 12h20M4.5 5.5q7.500 5 15 0M4.500 18.500q7.500-5 15 0"/></svg></summary>
@@ -147,7 +164,7 @@
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M5 19l1.700-1.700M17.300 6.700L19 5"/></svg>
     </button>
-  </nav>
+  </div>
 </header>
 
 <main>
@@ -204,8 +221,14 @@
   <section id="contact" data-page="home"><div class="inner">
     <h2 data-i18n="contact">Contact</h2>
     <p data-i18n="contactText"></p>
-    <a class="btn" href="https://www.instagram.com/kamizukichan/" target="_blank" rel="noopener">Instagram</a>
-    <a class="btn" href="https://www.tiktok.com/@kamizukichan.art" target="_blank" rel="noopener">TikTok</a>
+    <div class="contacts">
+      <a class="btn" href="https://www.instagram.com/kamizukichan/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>Instagram: kamizukichan</a>
+      <button type="button" class="btn" id="discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M9 10.5h.01M15 10.5h.01"/></svg><span aria-live="polite">Discord: kamizukichan</span></button>
+      <a class="btn" href="https://vgen.co/kamizukichan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>VGen</a>
+      <a class="btn" href="https://ko-fi.com/kamizukichannew" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 3v2M12 3v2"/></svg>Ko-fi</a>
+      <a class="btn" href="https://de.fiverr.com/s/akg1KqA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg>Fiverr</a>
+      <a class="btn" href="mailto:kamizukichan.art@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>kamizukichan.art@gmail.com</a>
+    </div>
   </div></section>
 </main>
 
@@ -233,8 +256,8 @@
     en: {
       commission: "Commission", about: "About", contact: "Contact", membership: "Membership", portfolio: "Portfolio",
       commissionText: "Commission info (prices, process, availability) coming soon.",
-      aboutText: "A few words about kamizukichan are coming soon.",
-      contactText: "Get in touch via social media.",
+      aboutText: "Welcome to my page! I’m kamizukichan, but you can also call me Lily ᓚ₍^..^₎♡\n\nI’m currently studying applied computer science and have been a freelance artist since 2022. I’ve been hooked on drawing since I was a child, and I try to bring others joy with it ˗ˋˏ♡ˎˊ˗\n\nI draw anime waifus and OCs (original characters) in my colorful, soft anime style, both traditionally on paper and digitally.\nI’m grateful for every bit of support, from a like to a commission.",
+      contactText: "You can reach me here:",
       membershipText: "Membership info and perks coming soon.",
       tip: "Tip on Ko-fi", all: "All", soon: "Coming soon",
       terms: "Terms and Conditions", termsText: "Terms and conditions coming soon.", close: "Close",
@@ -244,8 +267,8 @@
     de: {
       commission: "Aufträge", about: "Über mich", contact: "Kontakt", membership: "Mitgliedschaft", portfolio: "Portfolio",
       commissionText: "Infos zu Aufträgen (Preise, Ablauf, Verfügbarkeit) folgen bald.",
-      aboutText: "Ein paar Worte über kamizukichan folgen bald.",
-      contactText: "Melde dich über Social Media.",
+      aboutText: "Willkommen auf meiner Seite! Ich bin kamizukichan, du kannst mich aber auch Lily nennen ᓚ₍^..^₎♡\n\nZurzeit studiere ich Angewandte Informatik und bin seit 2022 freiberufliche Künstlerin. Seit meiner Kindheit bin ich dem Zeichnen verfallen und versuche, anderen damit eine Freude zu bereiten ˗ˋˏ♡ˎˊ˗\n\nIch zeichne Anime-Waifus und OCs (Original Characters) in meinem bunten, sanften Anime-Stil – traditionell auf Papier und digital.\nIch bin dankbar für jede Unterstützung – von einem Like bis hin zu Aufträgen.",
+      contactText: "Hier erreichst du mich:",
       membershipText: "Infos und Vorteile zur Mitgliedschaft folgen bald.",
       tip: "Trinkgeld über Ko-fi", all: "Alle", soon: "Kommt bald",
       terms: "AGB", termsText: "Die AGB folgen bald.", close: "Schließen",
@@ -297,6 +320,15 @@
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     themeButton.setAttribute("aria-pressed", root.dataset.theme === "dark");
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  };
+
+  document.getElementById("discord").onclick = async e => {
+    const label = e.currentTarget.querySelector("span");
+    try {
+      await navigator.clipboard.writeText("kamizukichan");
+      label.textContent = document.documentElement.lang === "de" ? "Name kopiert!" : "Name copied!";
+      setTimeout(() => label.textContent = "Discord: kamizukichan", 2000);
+    } catch (err) {}
   };
 
   let saved;
