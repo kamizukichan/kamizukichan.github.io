@@ -12,9 +12,11 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--blush-light); color: var(--text); line-height: 1.6; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column;
+    background: linear-gradient(160deg, #fbf4f8, #ecd3e1 50%, #d9b8cd) fixed; }
+  main { flex: 1; }
 
-  header { position: sticky; top: 0; z-index: 10; background: var(--rose); display: flex; flex-wrap: wrap;
+  header { position: sticky; top: 0; z-index: 10; background: rgb(203 159 189 / .75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; flex-wrap: wrap;
     align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; }
   .logo { display: flex; align-items: center; color: var(--text); font-size: 1.4rem; font-weight: 700; text-decoration: none; }
   .logo img { height: 48px; }
@@ -42,9 +44,12 @@
   .lang button svg, #flag svg { width: 24px; height: 15px; border-radius: 2px; }
   #flag { display: flex; }
 
-  section { padding: 64px 20px; scroll-margin-top: 80px; text-align: center; }
-  section:nth-of-type(odd) { background: var(--blush); }
-  .inner { max-width: 960px; margin: 0 auto; }
+  section { padding: 32px 20px; scroll-margin-top: 80px; text-align: center; }
+  section { transition: opacity .7s ease; }
+  section.faded { opacity: 0; }
+  section[hidden] { display: none; }
+  .inner { max-width: 960px; margin: 0 auto; padding: 32px 24px; border-radius: 24px; background: rgb(255 255 255 / .45);
+    border: 1px solid rgb(255 255 255 / .6); box-shadow: 0 8px 32px rgb(61 36 51 / .08); }
   h2 { font-size: 2rem; margin-bottom: 16px; }
   .btn { margin: 16px 6px 0; padding: 10px 22px; border-radius: 24px; background: var(--rose); color: var(--text); text-decoration: none; }
   .btn:hover { background: var(--mauve); }
@@ -59,11 +64,23 @@
   .art img { width: 100%; height: 100%; object-fit: cover; }
   .art[hidden] { display: none; }
 
-  footer { background: var(--rose); color: var(--text); text-align: center; padding: 32px 20px; }
+  footer { background: rgb(203 159 189 / .6); color: var(--text); text-align: center; padding: 32px 20px; }
   footer a { color: var(--text); }
-  .socials { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
-  .socials .btn { background: var(--blush); }
-  .socials .btn:hover { background: #fff; }
+  .socials { display: flex; justify-content: center; gap: 16px; margin: 8px 0 12px; }
+  .socials a { position: relative; display: flex; padding: 12px; border-radius: 50%; background: rgb(255 255 255 / .55);
+    transition: transform .2s, background-color .2s; }
+  .socials a:hover, .socials a:focus-visible { transform: translateY(-3px); background: #fff; }
+  .socials svg { width: 24px; height: 24px; }
+  .socials span { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 2px 10px;
+    border-radius: 8px; background: var(--text); color: #fff; font-size: .85rem; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .socials a:hover span, .socials a:focus-visible span { opacity: 1; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 960px; margin: 0 auto; }
+  .cta a { flex: 1 1 280px; padding: 28px 20px; border-radius: 24px; background: rgb(198 84 138 / .22); color: var(--text);
+    text-decoration: none; border: 1px solid rgb(255 255 255 / .6); transition: transform .2s, background-color .2s; }
+  .cta a:hover { transform: translateY(-3px); background: rgb(198 84 138 / .35); }
+  .cta strong { display: block; font-size: 1.3rem; }
+  nav a[aria-current="page"] { background: var(--blush); }
   dialog { margin: auto; max-width: 520px; width: 90%; padding: 32px; border: 0; border-radius: 16px; color: var(--text); text-align: center; }
 </style>
 </head>
@@ -98,12 +115,12 @@
 </header>
 
 <main>
-  <section id="about"><div class="inner">
+  <section id="about" data-page="home"><div class="inner">
     <h2 data-i18n="about">About</h2>
     <p data-i18n="aboutText"></p>
   </div></section>
 
-  <section id="portfolio"><div class="inner">
+  <section id="portfolio" data-page="home"><div class="inner">
     <h2 data-i18n="portfolio">Portfolio</h2>
     <div class="filters">
       <button type="button" data-filter="all" data-i18n="all" aria-pressed="true">All</button>
@@ -129,21 +146,26 @@
     </div>
   </div></section>
 
-  <section id="commission"><div class="inner">
+  <section id="banners" data-page="home"><div class="cta">
+    <a href="#commission"><strong data-i18n="ctaCommission"></strong><span data-i18n="ctaCommissionText"></span></a>
+    <a href="#membership"><strong data-i18n="ctaMembership"></strong><span data-i18n="ctaMembershipText"></span></a>
+  </div></section>
+
+  <section id="commission" data-page="commission" hidden><div class="inner">
     <h2 data-i18n="commission">Commission</h2>
     <p data-i18n="commissionText"></p>
     <a class="btn" href="https://vgen.co/kamizukichan" target="_blank" rel="noopener">VGen</a>
     <a class="btn" href="https://www.fiverr.com/kamizukichan" target="_blank" rel="noopener">Fiverr</a>
   </div></section>
 
-  <section id="membership"><div class="inner">
+  <section id="membership" data-page="membership" hidden><div class="inner">
     <h2 data-i18n="membership">Membership</h2>
     <p data-i18n="membershipText"></p>
     <a class="btn" href="https://www.patreon.com/cw/kamizukichan" target="_blank" rel="noopener">Patreon</a>
     <a class="btn" href="https://ko-fi.com/kamizukichannew" target="_blank" rel="noopener" data-i18n="tip">Tip on Ko-fi</a>
   </div></section>
 
-  <section id="contact"><div class="inner">
+  <section id="contact" data-page="home"><div class="inner">
     <h2 data-i18n="contact">Contact</h2>
     <p data-i18n="contactText"></p>
     <a class="btn" href="https://www.instagram.com/kamizukichan/" target="_blank" rel="noopener">Instagram</a>
@@ -153,13 +175,12 @@
 
 <footer>
   <div class="socials">
-    <a class="btn" href="https://www.instagram.com/kamizukichan/" target="_blank" rel="noopener">Instagram</a>
-    <a class="btn" href="https://www.tiktok.com/@kamizukichan.art" target="_blank" rel="noopener">TikTok</a>
-    <a class="btn" href="https://www.youtube.com/@kamizukichan" target="_blank" rel="noopener">YouTube</a>
-    <a class="btn" href="https://www.patreon.com/cw/kamizukichan" target="_blank" rel="noopener">Patreon</a>
-    <a class="btn" href="https://ko-fi.com/kamizukichannew" target="_blank" rel="noopener">Ko-fi</a>
-    <a class="btn" href="https://vgen.co/kamizukichan" target="_blank" rel="noopener">VGen</a>
-    <a class="btn" href="https://www.fiverr.com/kamizukichan" target="_blank" rel="noopener">Fiverr</a>
+    <a href="https://www.instagram.com/kamizukichan/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17" cy="7" r="1.3" fill="currentColor"/></svg><span aria-hidden="true">instagram</span></a>
+    <a href="https://www.tiktok.com/@kamizukichan.art" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M14 3v12.500a4.500 4.500 0 1 1-4.500-4.500M14 3c.5 3 2.500 5 5.500 5.300"/></svg><span aria-hidden="true">tiktok</span></a>
+    <a href="https://www.youtube.com/@kamizukichan" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path fill="#fff" d="M10 9l5 3-5 3z"/></svg><span aria-hidden="true">youtube</span></a>
   </div>
   <p><a class="btn" href="#" id="termsLink" data-i18n="terms">Terms and Conditions</a></p>
   <p>© <span id="year"></span> kamizukichan</p>
@@ -180,7 +201,9 @@
       contactText: "Get in touch via social media.",
       membershipText: "Membership info and perks coming soon.",
       tip: "Tip on Ko-fi", all: "All", soon: "Coming soon",
-      terms: "Terms and Conditions", termsText: "Terms and conditions coming soon.", close: "Close"
+      terms: "Terms and Conditions", termsText: "Terms and conditions coming soon.", close: "Close",
+      ctaCommission: "Commission an artwork", ctaCommissionText: "See info and order options →",
+      ctaMembership: "Become a member", ctaMembershipText: "Support kamizukichan →"
     },
     de: {
       commission: "Aufträge", about: "Über mich", contact: "Kontakt", membership: "Mitgliedschaft", portfolio: "Portfolio",
@@ -189,7 +212,9 @@
       contactText: "Melde dich über Social Media.",
       membershipText: "Infos und Vorteile zur Mitgliedschaft folgen bald.",
       tip: "Trinkgeld über Ko-fi", all: "Alle", soon: "Kommt bald",
-      terms: "AGB", termsText: "Die AGB folgen bald.", close: "Schließen"
+      terms: "AGB", termsText: "Die AGB folgen bald.", close: "Schließen",
+      ctaCommission: "Auftrag anfragen", ctaCommissionText: "Infos und Bestellmöglichkeiten →",
+      ctaMembership: "Mitglied werden", ctaMembershipText: "Unterstütze kamizukichan →"
     }
   };
 
@@ -213,9 +238,27 @@
   document.getElementById("termsLink").onclick = e => { e.preventDefault(); document.getElementById("terms").showModal(); };
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  // Commission und Membership sind eigene Seiten (#commission, #membership)
+  function showPage(scroll) {
+    const id = location.hash.slice(1);
+    const page = id === "commission" || id === "membership" ? id : "home";
+    document.querySelectorAll("section").forEach(s => s.hidden = s.dataset.page !== page);
+    document.querySelectorAll("nav a").forEach(a => a.hash === "#" + page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    if (!scroll) return;
+    const target = page === "home" && document.getElementById(id);
+    if (target) target.scrollIntoView(); else window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  window.addEventListener("hashchange", () => showPage(true));
+
+  // Abschnitte beim Scrollen ein- und ausblenden (ohne Bewegung)
+  const fader = new IntersectionObserver(entries => entries.forEach(e =>
+    e.target.classList.toggle("faded", !e.isIntersecting)), { rootMargin: "-80px 0px -60px 0px" });
+
   let saved;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
   setLang(texts[saved] ? saved : (navigator.language.startsWith("de") ? "de" : "en"));
+  showPage(true);
+  document.querySelectorAll("section").forEach(s => fader.observe(s));
 </script>
 </body>
 </html>
